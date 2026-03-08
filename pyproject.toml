@@ -4,15 +4,24 @@ version = "1.0.0"
 description = "Medical Research RAG Pipeline — ingestion, retrieval, knowledge graph"
 authors = ["Sudip"]
 readme = "README.md"
-packages = [{include = "pipeline"}, {include = "api"}, {include = "config"}, {include = "observability"}, {include = "utils"}]
+packages = [
+  {include = "pipeline"},
+  {include = "api"},
+  {include = "config"},
+  {include = "observability"},
+  {include = "utils"},
+]
 
 [tool.poetry.dependencies]
 python = "^3.11"
 
 # API framework
-fastapi = "0.111.0"
+# Pinned to 0.109.2 — last version before fastapi-cli dependency was added.
+# fastapi >=0.111.0 pulls fastapi-cli which requires typer>=0.12.3,
+# conflicting with spacy 3.7.x which requires typer<0.10.0.
+fastapi = "0.109.2"
 uvicorn = {extras = ["standard"], version = "0.29.0"}
-pydantic = "2.7.1"
+pydantic = "2.7.4"
 pydantic-settings = "2.3.0"
 
 # Vector DB
@@ -24,21 +33,32 @@ neo4j = "5.21.0"
 # HTTP client
 httpx = "0.27.0"
 
-# LangChain — retrieval + chunking utilities
+# LangChain — chunking utilities
 langchain = "0.2.5"
 langchain-community = "0.2.5"
 tiktoken = "0.7.0"
 
 # NLP
+# scispacy 0.5.4 is compatible with spacy 3.7.x — do NOT change these versions together.
+# scispacy model installed separately via install_scispacy.sh (not a PyPI package).
 spacy = "3.7.4"
-# Note: scispaCy model installed separately — see install_scispacy.sh
+scispacy = "0.5.4"
 
 # Sparse retrieval
 rank-bm25 = "0.2.2"
 scikit-learn = "1.5.0"
 
-# Dense retrieval — cross encoder reranker
+# Cross-encoder reranker (local, ~80MB download on first use)
 sentence-transformers = "3.0.1"
+
+# LangGraph — agent orchestration
+langgraph = "0.1.19"
+
+# Cache
+redis = "5.0.7"
+
+# LLM observability
+langfuse = "2.36.2"
 
 # Observability
 prometheus-client = "0.20.0"
@@ -58,7 +78,6 @@ pytest-asyncio = "0.23.7"
 pytest-mock = "3.14.0"
 black = "24.4.2"
 ruff = "0.4.7"
-httpx = "0.27.0"
 
 [build-system]
 requires = ["poetry-core"]
