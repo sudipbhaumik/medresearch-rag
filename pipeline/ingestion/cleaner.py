@@ -12,10 +12,10 @@ import unicodedata
 # Individual cleaning functions
 # ---------------------------------------------------------------------------
 
-_HTML_TAG_RE = re.compile(r"<[^>]+>")
-_WHITESPACE_RE = re.compile(r"\s+")
-_URL_RE = re.compile(r"https?://\S+|www\.\S+")
-_SAFE_CHARS_RE = re.compile(r"[^a-zA-Z0-9\s\.\,\;\:\!\?\-\(\)]")
+_HTML_TAG_RE = re.compile(r"<[^>]+>") # Matches HTML/XML tags like <tag>, </tag>, <div class="x">
+_WHITESPACE_RE = re.compile(r"\s+") # Matches runs of whitespace characters (space, tab, newline, etc.)
+_URL_RE = re.compile(r"https?://\S+|www\.\S+") # Matches URLs starting with http://, https://, or www., followed by non-whitespace characters
+_SAFE_CHARS_RE = re.compile(r"[^a-zA-Z0-9\s\.\,\;\:\!\?\-\(\)]") # Matches characters that are not in the allowed set (alphanumerics, whitespace, and common punctuation)
 
 
 def clean_html(text: str) -> str:

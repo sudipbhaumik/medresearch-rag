@@ -58,8 +58,18 @@ _DISEASE_HINTS = re.compile(
     re.IGNORECASE,
 )
 _CHEMICAL_HINTS = re.compile(
-    r"acid|amine|ine$|ide$|ate$|ol$|one$|ium$|drug|compound|inhibitor|agonist|"
-    r"antagonist|receptor|kinase|enzyme|protein|antibody|vaccine|steroid|"
+    # Pharmaceutical suffix patterns — require specific multi-char endings to avoid
+    # matching common English words like "evaluate" (ate$), "baseline" (ine$),
+    # "control" (ol$). Each pattern requires enough prefix chars to be selective.
+    r"\b\w{5,}(?:phine|azine|idine|icine|amine|rapine|drine|oxine)\b"  # -ine drugs
+    r"|\b\w{5,}(?:xate|pate|nate|onate|ulate|phate|citrate|tartrate)\b"  # -ate drugs
+    r"|\b\w{5,}(?:lol|azol|dazol|tinol|sterol|glycol)\b"              # -ol drugs
+    r"|\b\w{5,}(?:stone|trone|sterone|lactone|quinone)\b"              # -one drugs
+    r"|\b\w{5,}(?:mide|cide|nide|zide|chloride|fluoride|bromide)\b"   # -ide drugs
+    r"|\b\w{4,}(?:lium|nium|sium|trium|calcium)\b"                    # -ium elements
+    # Explicit keywords safe to match anywhere
+    r"|acid|amine|drug|compound|inhibitor|agonist|antagonist|receptor|kinase|"
+    r"enzyme|protein|antibody|vaccine|steroid|"
     r"metformin|insulin|aspirin|statin|warfarin|heparin",
     re.IGNORECASE,
 )

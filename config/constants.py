@@ -77,6 +77,7 @@ LIVE_API_CACHE_TTL: int = 3600
 # ---------------------------------------------------------------------------
 LLM_TIMEOUT: int = 30
 VECTOR_DB_TIMEOUT: int = 5
+VECTOR_DB_UPSERT_TIMEOUT: int = 120  # longer timeout for bulk upsert operations
 EXTERNAL_API_TIMEOUT: int = 10
 
 # ---------------------------------------------------------------------------
